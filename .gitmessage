@@ -1,0 +1,21 @@
+# <type>(<scope>): <subject>   (<= ~72 chars, imperative, no trailing period)
+#
+# <blank line>
+# <body: what & why, not how; wrap at ~72 chars>
+#
+# <blank line>
+# <footer: BREAKING CHANGE: ..., Refs: #123, etc.>
+#
+# --- Conventional Commits 1.0.0 -------------------------------------------------
+# type:   feat | fix | docs | refactor | test | build | ci | chore | perf | style | revert
+# scope:  optional, free-form area, e.g. (invoice), (submission), (admin), (deps)
+# break:  add "!" after type/scope (feat!: ...) and/or a "BREAKING CHANGE:" footer
+#
+# Examples:
+#   feat(invoice): add invoice number generator
+#   fix(submission): mark invoice as failed when the submitter throws
+#   build: upgrade dependencies for Sylius 2.2
+#   docs: document the commit convention
+#
+# Record notable changes in CHANGELOG.md under [Unreleased].
+# See docs/adr-log/0007-conventional-commits.md

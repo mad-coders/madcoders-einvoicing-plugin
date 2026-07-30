@@ -1,0 +1,11 @@
+default:
+    suites:
+        madcoders_einvoicing_admin:
+            contexts:
+                - sylius.behat.context.hook.doctrine_orm
+                - sylius.behat.context.setup.channel
+                - sylius.behat.context.setup.admin_security
+                - madcoders_sylius_einvoicing.behat.context.ui.admin.browsing_e_invoices
+
+            filters:
+                tags: "@managing_e_invoices && @ui"

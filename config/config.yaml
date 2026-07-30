@@ -1,0 +1,74 @@
+sylius_resource:
+    resources:
+        madcoders_sylius_einvoicing.e_invoice:
+            classes:
+                model: Madcoders\SyliusEinvoicingPlugin\Entity\EInvoice
+                interface: Madcoders\SyliusEinvoicingPlugin\Entity\EInvoiceInterface
+
+framework:
+    workflows:
+        madcoders_einvoicing:
+            type: state_machine
+            marking_store:
+                type: method
+                property: state
+            supports:
+                - Madcoders\SyliusEinvoicingPlugin\Entity\EInvoiceInterface
+            initial_marking: new
+            places:
+                - new
+                - queued
+                - submitted
+                - accepted
+                - rejected
+                - failed
+            transitions:
+                queue:
+                    from: new
+                    to: queued
+                submit:
+                    from: queued
+                    to: submitted
+                accept:
+                    from: submitted
+                    to: accepted
+                reject:
+                    from: submitted
+                    to: rejected
+                fail:
+                    from: [new, queued, submitted]
+                    to: failed
+                requeue:
+                    from: [rejected, failed]
+                    to: queued
+
+sylius_grid:
+    grids:
+        madcoders_sylius_einvoicing_admin_e_invoice:
+            driver:
+                name: doctrine/orm
+                options:
+                    class: "%madcoders_sylius_einvoicing.model.e_invoice.class%"
+            sorting:
+                createdAt: desc
+            fields:
+                number:
+                    type: string
+                    label: madcoders_sylius_einvoicing.ui.number
+                    sortable: ~
+                order:
+                    type: string
+                    label: sylius.ui.order
+                    path: order.number
+                state:
+                    type: string
+                    label: sylius.ui.state
+                    sortable: ~
+                createdAt:
+                    type: datetime
+                    label: sylius.ui.creation_date
+                    sortable: ~
+            filters:
+                number:
+                    type: string
+                    label: madcoders_sylius_einvoicing.ui.number

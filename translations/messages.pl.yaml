@@ -1,0 +1,5 @@
+madcoders_sylius_einvoicing:
+    ui:
+        e_invoices: E-Faktury
+        e_invoice: E-Faktura
+        number: Numer

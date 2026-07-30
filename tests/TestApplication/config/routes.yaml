@@ -1,0 +1,5 @@
+madcoders_sylius_einvoicing_admin:
+    resource: "@MadcodersSyliusEinvoicingPlugin/config/routes/admin.yaml"
+
+madcoders_sylius_einvoicing_shop:
+    resource: "@MadcodersSyliusEinvoicingPlugin/config/routes/shop.yaml"

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<container
+        xmlns="http://symfony.com/schema/dic/services"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd"
+>
+    <imports>
+        <import resource="services/**" />
+    </imports>
+
+    <services>
+        <service id="madcoders_sylius_einvoicing.generator.e_invoice_number"
+                 class="Madcoders\SyliusEinvoicingPlugin\Generator\OrderBasedNumberGenerator">
+            <argument type="service" id="clock" />
+        </service>
+        <service id="Madcoders\SyliusEinvoicingPlugin\Generator\EInvoiceNumberGeneratorInterface"
+                 alias="madcoders_sylius_einvoicing.generator.e_invoice_number" />
+
+        <service id="madcoders_sylius_einvoicing.custom_factory.e_invoice"
+                 class="Madcoders\SyliusEinvoicingPlugin\Factory\EInvoiceFactory"
+                 decorates="madcoders_sylius_einvoicing.factory.e_invoice">
+            <argument type="service" id="madcoders_sylius_einvoicing.custom_factory.e_invoice.inner" />
+            <argument type="service" id="madcoders_sylius_einvoicing.generator.e_invoice_number" />
+        </service>
+        <service id="Madcoders\SyliusEinvoicingPlugin\Factory\EInvoiceFactoryInterface"
+                 alias="madcoders_sylius_einvoicing.factory.e_invoice" />
+
+        <service id="madcoders_sylius_einvoicing.submitter"
+                 class="Madcoders\SyliusEinvoicingPlugin\Submission\NullSubmitter" />
+        <service id="Madcoders\SyliusEinvoicingPlugin\Submission\EInvoiceSubmitterInterface"
+                 alias="madcoders_sylius_einvoicing.submitter" />
+
+        <service id="madcoders_sylius_einvoicing.processor.submit_e_invoice"
+                 class="Madcoders\SyliusEinvoicingPlugin\Processor\SubmitEInvoiceProcessor">
+            <argument type="service" id="state_machine.madcoders_einvoicing" />
+            <argument type="service" id="madcoders_sylius_einvoicing.submitter" />
+            <argument type="service" id="clock" />
+        </service>
+        <service id="Madcoders\SyliusEinvoicingPlugin\Processor\SubmitEInvoiceProcessorInterface"
+                 alias="madcoders_sylius_einvoicing.processor.submit_e_invoice" />
+
+        <service id="madcoders_sylius_einvoicing.listener.admin_menu"
+                 class="Madcoders\SyliusEinvoicingPlugin\Menu\AdminMenuListener">
+            <tag name="kernel.event_listener" event="sylius.menu.admin.main" method="addAdminMenuItems" />
+        </service>
+    </services>
+</container>
