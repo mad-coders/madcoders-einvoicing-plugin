@@ -21,6 +21,7 @@ plugins that implement the submission port:
   `new -> queued -> submitted -> accepted | rejected | failed` (with `requeue`)
 - `EInvoiceSubmitterInterface` port for external systems, `NullSubmitter` default
 - `SubmitEInvoiceProcessor` orchestrating transition + submission + result handling
+- Automatic e-invoice creation after payment completion, configurable per channel
 
 ## Requirements
 
@@ -65,7 +66,21 @@ composer require madcoders/sylius-einvoicing-plugin
 
 ## Usage
 
-Create and submit an e-invoice for an order:
+Enable automatic e-invoice creation for selected channel codes:
+
+```yaml
+# config/packages/madcoders_sylius_einvoicing.yaml
+madcoders_sylius_einvoicing:
+    enabled_channels:
+        - WEB_US
+        - WEB_PL
+```
+
+Automatic creation is disabled by default. When a payment reaches the `completed` state,
+the plugin creates and processes one e-invoice for its order. Repeated payment events do
+not create duplicates.
+
+You can also create and submit an e-invoice explicitly:
 
 ```php
 use Madcoders\SyliusEinvoicingPlugin\Factory\EInvoiceFactoryInterface;

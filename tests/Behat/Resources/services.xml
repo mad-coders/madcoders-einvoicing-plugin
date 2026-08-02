@@ -15,5 +15,10 @@
                  class="Tests\Madcoders\SyliusEinvoicingPlugin\Behat\Context\Ui\Admin\BrowsingEInvoicesContext">
             <argument type="service" id="madcoders_sylius_einvoicing.behat.page.admin.e_invoice.index" />
         </service>
+
+        <service id="madcoders_sylius_einvoicing.behat.context.domain.automatic_e_invoice_creation"
+                 class="Tests\Madcoders\SyliusEinvoicingPlugin\Behat\Context\Domain\AutomaticEInvoiceCreationContext">
+            <argument type="service" id="madcoders_sylius_einvoicing.repository.e_invoice" />
+        </service>
     </services>
 </container>

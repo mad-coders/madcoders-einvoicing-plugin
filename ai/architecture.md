@@ -11,6 +11,7 @@ Sylius app (or test application)
     ├── EInvoice resource  (entity + XML mapping + sylius_resource registration)
     ├── madcoders_einvoicing state machine (Symfony Workflow)
     ├── EInvoiceFactory  ->  EInvoiceNumberGenerator
+    ├── Payment completed listener (enabled per channel) -> create + process once
     ├── SubmitEInvoiceProcessor
     │       └── EInvoiceSubmitterInterface   <- THE PORT (ADR-0002)
     │               └── NullSubmitter (default; adapters override the alias)
@@ -28,6 +29,9 @@ Sylius app (or test application)
   `new -> queued -> submitted -> accepted|rejected`, `* -> failed`,
   `rejected|failed -> queued` (requeue).
 - Workflow config: `config/config.yaml` under `framework.workflows.madcoders_einvoicing`.
+- `CreateEInvoiceOnPaymentCompletedSubscriber` listens to the Sylius payment workflow and
+  creates one e-invoice per order when its channel code is listed in `enabled_channels`.
+  A unique database constraint on `order_id` backs the repository idempotency check.
 
 ## Services (config/services.xml, ADR-0005)
 
@@ -37,6 +41,7 @@ Sylius app (or test application)
 | `madcoders_sylius_einvoicing.custom_factory.e_invoice` | `EInvoiceFactory` | decorates the resource factory; `createForOrder()` |
 | `madcoders_sylius_einvoicing.submitter` | `NullSubmitter` | the port's default; adapters re-alias this id |
 | `madcoders_sylius_einvoicing.processor.submit_e_invoice` | `SubmitEInvoiceProcessor` | lifecycle orchestration |
+| `madcoders_sylius_einvoicing.subscriber.create_e_invoice_on_payment_completed` | `CreateEInvoiceOnPaymentCompletedSubscriber` | automatic creation after payment |
 | `madcoders_sylius_einvoicing.listener.admin_menu` | `AdminMenuListener` | admin menu entry under "sales" |
 
 Each service has an interface-FQCN alias for autowired consumption.

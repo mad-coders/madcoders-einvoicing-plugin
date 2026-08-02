@@ -40,6 +40,16 @@
         <service id="Madcoders\SyliusEinvoicingPlugin\Processor\SubmitEInvoiceProcessorInterface"
                  alias="madcoders_sylius_einvoicing.processor.submit_e_invoice" />
 
+        <service id="madcoders_sylius_einvoicing.subscriber.create_e_invoice_on_payment_completed"
+                 class="Madcoders\SyliusEinvoicingPlugin\EventSubscriber\CreateEInvoiceOnPaymentCompletedSubscriber">
+            <argument type="service" id="madcoders_sylius_einvoicing.repository.e_invoice" />
+            <argument type="service" id="madcoders_sylius_einvoicing.factory.e_invoice" />
+            <argument type="service" id="madcoders_sylius_einvoicing.processor.submit_e_invoice" />
+            <argument type="service" id="doctrine.orm.entity_manager" />
+            <argument>%madcoders_sylius_einvoicing.enabled_channels%</argument>
+            <tag name="kernel.event_subscriber" />
+        </service>
+
         <service id="madcoders_sylius_einvoicing.listener.admin_menu"
                  class="Madcoders\SyliusEinvoicingPlugin\Menu\AdminMenuListener">
             <tag name="kernel.event_listener" event="sylius.menu.admin.main" method="addAdminMenuItems" />

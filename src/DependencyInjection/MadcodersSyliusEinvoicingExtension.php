@@ -18,6 +18,9 @@ final class MadcodersSyliusEinvoicingExtension extends AbstractResourceExtension
     /** @psalm-suppress UnusedVariable */
     public function load(array $configs, ContainerBuilder $container): void
     {
+        $config = $this->processConfiguration(new Configuration(), $configs);
+        $container->setParameter('madcoders_sylius_einvoicing.enabled_channels', $config['enabled_channels']);
+
         $loader = new XmlFileLoader($container, new FileLocator(__DIR__ . '/../../config'));
 
         $loader->load('services.xml');

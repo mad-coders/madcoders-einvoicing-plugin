@@ -2,6 +2,10 @@ imports:
     - { resource: "@MadcodersSyliusEinvoicingPlugin/config/config.yaml" }
     - { resource: "services_test.php" }
 
+madcoders_sylius_einvoicing:
+    enabled_channels:
+        - WEB-US
+
 twig:
     paths:
         '%kernel.project_dir%/../../../tests/TestApplication/templates': ~
