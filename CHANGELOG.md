@@ -17,5 +17,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `SubmitEInvoiceProcessor` orchestrating queueing, submission and result handling.
 - Order-based e-invoice number generator (`EINV/<year>/<order number>`).
 - Admin grid and menu entry for browsing e-invoices.
+- Automatic e-invoice creation after payment completion, enabled per channel code, with
+  one-invoice-per-order idempotency.
 - Docker + Make based development environment, PHPStan/ECS/Rector/PHPUnit/Behat gates,
   GitHub Actions CI, architecture decision log, `ai/` docs, workspace bootstrap script.
